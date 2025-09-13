@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <!-- Servlets -->
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>sn.isi.examen_jee.servlet.auth.LoginServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>RegisterServlet</servlet-name>
+        <servlet-class>sn.isi.examen_jee.servlet.auth.RegisterServlet</servlet-class>
+    </servlet>
+
+    <!-- Gerant: Détails Immeuble -->
+    <servlet>
+        <servlet-name>GerantImmeubleDetailsServlet</servlet-name>
+        <servlet-class>sn.isi.examen_jee.servlet.immeuble.GerantImmeubleDetailsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>GerantImmeubleDetailsServlet</servlet-name>
+        <url-pattern>/gerant/immeuble-details</url-pattern>
+    </servlet-mapping>
+
+    <!-- Utilisateur -->
+    <servlet>
+        <servlet-name>UtilisateurServlet</servlet-name>
+        <servlet-class>sn.isi.examen_jee.servlet.Utilisateur.UtilisateurServlet</servlet-class>
+    </servlet>
+
+    <!-- Vitrine (page d’accueil publique) -->
+    <servlet>
+        <servlet-name>VitrineServlet</servlet-name>
+        <servlet-class>sn.isi.examen_jee.servlet.VitrineServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>VitrineServlet</servlet-name>
+        <url-pattern>/vitrine</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>VitrineServlet</servlet-name>
+        <url-pattern>/</url-pattern> <!-- accueil -->
+    </servlet-mapping>
+
+    <!-- Auth Filter -->
+    <filter>
+        <filter-name>AuthFilter</filter-name>
+        <filter-class>sn.isi.examen_jee.filter.AuthFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>AuthFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- Page d'accueil par défaut -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+</web-app>

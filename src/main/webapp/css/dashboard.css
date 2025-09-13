@@ -1,0 +1,280 @@
+/* Dashboard Styles */
+:root {
+  --primary: #5563DE;
+  --primary-dark: #4353B3;
+  --gradient-start: #4b6cb7;
+  --gradient-end: #182848;
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --card-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  --ring: 0 0 0 3px rgba(85, 99, 222, 0.15);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Poppins", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Container */
+.dashboard-container {
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 16px 48px;
+  animation: fadeIn .5s ease;
+}
+
+/* Header */
+.dashboard-header {
+  background: linear-gradient(135deg, rgba(75,108,183,0.1), rgba(24,40,72,0.1));
+  border: 1px solid rgba(24,40,72,0.08);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: var(--card-shadow);
+}
+
+.dashboard-header h1 {
+  margin: 0 0 8px 0;
+  font-size: 28px;
+}
+
+.dashboard-header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Stats Grid */
+.dashboard-stats {
+  margin-bottom: 26px;
+}
+
+.dashboard-stats .section-title {
+  margin: 0 0 12px 2px;
+  font-size: 18px;
+  color: #23324a;
+}
+
+/* Grid only inside .stats-grid to keep the section title full width */
+.dashboard-stats .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  grid-column: auto;
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid #eef1f8;
+  transition: transform .2s ease, box-shadow .2s ease;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 34px rgba(0,0,0,0.12);
+}
+
+.stat-card h3 {
+  margin: 0 0 6px 0;
+  font-size: 14px;
+  color: var(--muted);
+  letter-spacing: .2px;
+}
+
+.stat-card p {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(85,99,222,0.15), rgba(67,83,179,0.15));
+  color: var(--primary-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  font-size: 18px;
+}
+
+.stat-info { flex: 1 1 auto; }
+.stat-number { font-size: 22px; font-weight: 700; color: var(--primary); }
+
+.stat-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #059669; /* green trend */
+  font-weight: 600;
+}
+
+/* No manual column spans needed due to auto-fit grid */
+
+/* Latest section */
+.dashboard-latest {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid #eef1f8;
+  margin-bottom: 26px;
+}
+
+.dashboard-latest h2,
+.dashboard-actions h2 {
+  margin: 0 0 12px 0;
+  font-size: 20px;
+}
+
+.latest-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+}
+
+.latest-card {
+  grid-column: span 12;
+  background: #f9fbff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  border: 1px solid #e8edfb;
+  transition: background .2s ease;
+}
+
+.latest-card:hover { background: #f4f7ff; }
+
+.latest-card h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #223;
+}
+
+.latest-card .card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.latest-card .view-all {
+  color: var(--primary-dark);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+}
+.latest-card .view-all:hover { text-decoration: underline; }
+
+.latest-card ul { margin: 0; padding: 0; list-style: none; }
+.latest-card li {
+  padding: 8px 2px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px dashed #e2e8f7;
+}
+.latest-card li:first-child { border-top: none; }
+
+.user-avatar, .building-icon, .rental-icon, .payment-icon {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: #eaf0ff; color: var(--primary-dark);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+.user-info .user-name, .building-info .building-name, .rental-info .apartment-number, .payment-info .payment-amount { display: block; font-weight: 600; }
+.user-info .user-email, .building-info .building-address, .rental-info .tenant-name, .payment-info .payment-date { display: block; color: var(--muted); font-size: 12px; }
+
+.badge {
+  margin-left: auto;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.badge.new { background: #e0e7ff; color: #3730a3; }
+.badge.success { background: #dcfce7; color: #166534; }
+
+.status-badge {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #eef2ff; color: #3730a3;
+}
+
+@media (min-width: 960px){
+  .latest-card { grid-column: span 6; }
+}
+@media (min-width: 1200px){
+  .latest-card { grid-column: span 3; }
+}
+
+/* Actions */
+.dashboard-actions {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid #eef1f8;
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 14px;
+}
+
+.action-card {
+  grid-column: span 12;
+  display: block;
+  text-decoration: none;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(85,99,222,0.12), rgba(67,83,179,0.12));
+  border: 1px solid rgba(85,99,222,0.25);
+  color: #16223c;
+  font-weight: 600;
+  box-shadow: var(--card-shadow);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.action-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(0,0,0,0.14);
+  background: linear-gradient(135deg, rgba(85,99,222,0.18), rgba(67,83,179,0.18));
+}
+
+@media (min-width: 720px){
+  .action-card { grid-column: span 6; }
+}
+@media (min-width: 1024px){
+  .action-card { grid-column: span 4; }
+}
+
+/* Small animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Make room below sticky navbar */
+.header + .dashboard-container { margin-top: 12px; }
+
+/* Small utility */
+.section-title { font-weight: 700; }

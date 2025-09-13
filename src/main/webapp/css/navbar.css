@@ -1,0 +1,179 @@
+.profile-button:focus + .dropdown-content { display:block; }
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #4b6cb7, #182848);
+    padding: 12px 20px;
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.navbar-brand { display: flex; align-items: center; gap: .8rem; }
+.brand-logo { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #fff; object-fit: cover; transition: transform .3s ease, box-shadow .3s ease; }
+.brand-logo:hover { transform: rotate(3deg) scale(1.05); box-shadow: 0 4px 12px rgba(255,255,255,0.25); }
+.brand-text { color: #fff; font-size: 1.25rem; font-weight: 700; letter-spacing: .5px; text-decoration: none; }
+
+.navbar-links {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    padding: 0 10px;
+}
+
+.navbar-links li a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 25px; /* pill */
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    transition: all .25s ease;
+}
+
+.navbar-links li a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+}
+
+.navbar-links li a.active {
+    background-color: rgba(255,255,255,0.22);
+    color: #ffffff;
+}
+
+/* Profile Dropdown */
+.profile-menu {
+    position: relative;
+}
+
+.profile-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background .2s ease;
+    position: relative;
+    z-index: 1; /* stay above bridge */
+}
+
+.profile-button:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #5563DE;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.profile-menu::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 8px; /* hover bridge to prevent mouseleave gap */
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    background: #ffffff;
+    color: #222;
+    min-width: 180px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    padding: 8px;
+    z-index: 2000;
+}
+
+.dropdown-content .dropdown-item {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #222;
+    text-decoration: none;
+    transition: background-color .15s ease;
+}
+
+.dropdown-content .dropdown-item:hover {
+    background: #f2f4ff;
+}
+
+/* Show dropdown when JS toggles 'show' */
+.dropdown-content.show {
+    display: block;
+}
+/* Also show when profile-button has .active and dropdown follows it */
+.profile-button.active + .dropdown-content {
+    display: block;
+}
+/* Fallback: keep open when hovering the whole profile-menu block */
+.profile-menu:hover .dropdown-content{
+    display: block;
+}
+
+/* Dropdown header and user details */
+.dropdown-header { padding: 8px 8px 6px; }
+.dropdown-user-info { display:flex; align-items:center; gap:10px; }
+.dropdown-avatar { width:32px; height:32px; border-radius:50%; background:#eaf0ff; color:#3730a3; display:flex; align-items:center; justify-content:center; font-weight:700; }
+.dropdown-user-details { display:flex; flex-direction:column; }
+.dropdown-user-name { font-weight:600; color:#111827; }
+.dropdown-user-email { font-size:12px; color:#6b7280; }
+.dropdown-divider { height:1px; background:#eef1f8; margin:6px 4px; }
+.logout-item { color:#b91c1c; }
+
+/* Responsive */
+@media(max-width: 768px){
+    .navbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .nav-container { flex-direction: column; align-items: center; gap: 8px; }
+    .navbar-links { flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; padding: 6px 0 0; display: none; }
+    .navbar-links.show { display: flex; }
+    .navbar-links li a { padding: 10px 14px; }
+    .profile-menu { align-self: center; margin-top: 4px; }
+}
+
+/* Mobile menu toggle button */
+.mobile-menu-toggle{
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+.mobile-menu-toggle .hamburger-line{ display:block; width:24px; height:2px; background:#fff; margin:5px 0; transition:transform .2s ease, opacity .2s ease }
+@media(max-width: 768px){ .mobile-menu-toggle{ display:block; } }
